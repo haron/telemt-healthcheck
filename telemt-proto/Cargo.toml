@@ -1,0 +1,32 @@
+# telemt's crypto and protocol modules, compiled from the `telemt` submodule unchanged.
+# Versions follow telemt/Cargo.toml. To update: bump the submodule, sync versions, `make test`;
+# a moved or reworked telemt file breaks the build here, not at runtime.
+[package]
+name = "telemt-proto"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license-file = "../telemt/LICENSE"
+
+[lib]
+test = false
+doctest = false
+
+[dependencies]
+aes = { version = "0.8.4", features = ["zeroize"] }
+ctr = { version = "0.9.2", features = ["zeroize"] }
+sha2 = "0.10.9"
+sha1 = "0.10.7"
+md-5 = "0.10.6"
+hmac = "0.12.1"
+crc32fast = "1.5.1"
+crc32c = "0.6.8"
+zeroize = { version = "1.9.0", features = ["derive"] }
+subtle = "2.6.1"
+static_assertions = "1.1.0"
+hex = "0.4.3"
+ml-kem = { version = "0.3.2", default-features = false, features = ["alloc", "zeroize"] }
+x25519-dalek = "2.0.1"
+thiserror = "2.0.20"
+parking_lot = "0.12.5"
+rand = "0.10.2"

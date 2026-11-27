@@ -1,0 +1,22 @@
+[package]
+name = "telemt-healthcheck"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "End-to-end check of telemt MTProto proxies (FakeTLS secrets), no Telegram account needed"
+license = "MIT"
+
+[workspace]
+members = ["telemt-proto"]
+
+[dependencies]
+telemt-proto = { path = "telemt-proto" }
+base64 = "0.22.1"
+hex = "0.4.3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
